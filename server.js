@@ -29,16 +29,18 @@ const app = express();
 app.use(express.json());
 
 // Enable CORS
+const clientUrl = process.env.CLIENT_URL ? process.env.CLIENT_URL.replace(/\/$/, '') : 'http://localhost:3000';
 const allowedOrigins = [
     'http://localhost:5173',
     'http://localhost:8080',
     'https://dr-shevale-server.onrender.com',
-    process.env.CLIENT_URL || 'http://localhost:3000'
+    'https://shewale4-0frontend.vercel.app',
+    clientUrl
 ];
 
 app.use(cors({
     origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes(origin.replace(/\/$/, ''))) {
             callback(null, true);
         } else {
             callback(new Error('Not allowed by CORS'));
